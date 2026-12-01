@@ -16,6 +16,10 @@ def main():
     # write an entry the scorer would mark invalid.
     if not 1 <= len(ENTRY) <= 1000:
         raise SystemExit(f"entry is {len(ENTRY)} characters, outside 1-1000")
+    # The brief anchors the recipe on 1 kg of high-protein flour; if a
+    # future edit drops that anchor, the entry is off-brief - refuse.
+    if "1000 g high-protein flour" not in ENTRY:
+        raise SystemExit("entry lost its 1 kg high-protein flour anchor")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
